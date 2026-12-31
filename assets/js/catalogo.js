@@ -77,7 +77,7 @@ window.CATALOGO = [
     titulo: "Creas",
     icone: "i-escudo",
     eixo: "Creas",
-    cor: "azul",
+    cor: "marinho",
     descricao: "Média complexidade (RMA CREAS): acompanhamento PAEFI, violações de direitos, abordagem social e MSE.",
     paineis: [
       {

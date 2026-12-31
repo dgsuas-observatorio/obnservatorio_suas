@@ -230,13 +230,7 @@
 
   function animarNumero(el, alvo) {
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = alvo; return; }
-    var inicio = performance.now(), dur = 900;
-    (function passo(agora) {
-      var t = Math.min(1, (agora - inicio) / dur);
-      el.textContent = Math.round(alvo * (1 - Math.pow(1 - t, 3)));
-      if (t < 1) requestAnimationFrame(passo);
-    })(performance.now());
+    el.textContent = alvo;
   }
 
   function montarFiltros() {
@@ -550,6 +544,40 @@
     if (ativa) ativa.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
+  function montarRail(tema, painel) {
+    var rail = $("#painel-rail");
+    if (!rail) return;
+    rail.innerHTML =
+      '<div class="painel-rail__cabecalho">' +
+        '<span class="rotulo">Navegação</span>' +
+        '<a class="painel-rail__todos" href="#/">Início</a>' +
+      "</div>" +
+      '<div class="painel-rail__grupos">' +
+        temas.map(function (t) {
+          var aberto = t.slug === tema.slug;
+          return '<div class="painel-rail__grupo' + (aberto ? " is-aberto" : "") + ' rail--' + t.cor + '">' +
+            '<a class="painel-rail__tema" href="#/' + t.paineis[0].rota + '">' +
+              '<span class="painel-rail__icone">' + icone(t.icone) + "</span>" +
+              '<span class="painel-rail__tema-txt">' + escapaHTML(t.titulo) + "</span>" +
+              '<span class="painel-rail__qtd">' + t.paineis.length + "</span>" +
+            "</a>" +
+            (aberto
+              ? '<ul class="painel-rail__lista" role="list">' +
+                  t.paineis.map(function (p) {
+                    var ativo = p.rota === painel.rota;
+                    return '<li><a class="painel-rail__link' + (ativo ? " is-ativo" : "") + '" href="#/' + p.rota + '"' +
+                      (ativo ? ' aria-current="page"' : "") + ">" + escapaHTML(p.titulo) + "</a></li>";
+                  }).join("") +
+                "</ul>"
+              : "") +
+          "</div>";
+        }).join("") +
+      "</div>" +
+      '<div class="painel-rail__rodape">' +
+        "Use <kbd class=\"tecla\">Ctrl K</kbd> para buscar ou <strong>Tela cheia</strong> para expandir." +
+      "</div>";
+  }
+
   function abrirPainel(tema, painel) {
     rotaAtual = painel.rota;
     trocarVista("painel");
@@ -558,6 +586,7 @@
     document.title = painel.titulo + " · " + tema.titulo + " — Observatório SUAS";
     montarMigalhas(tema, painel);
     montarAbas(tema, painel);
+    montarRail(tema, painel);
 
     var temURL = !!painel.url;
     var externo = urlNavegavel(painel.url);
