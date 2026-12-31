@@ -18,8 +18,16 @@
 
   /* Domínios aceitos para os painéis. Para liberar outro, inclua aqui E em
      frame-src no <meta Content-Security-Policy> do index.html. */
-  function hostPermitido(host) {
+  function ehPowerBI(host) {
+    return host === "app.powerbi.com" || /\.powerbi\.com$/.test(host);
+  }
+
+  function ehTableau(host) {
     return host === "public.tableau.com" || /\.tableau\.com$/.test(host);
+  }
+
+  function hostPermitido(host) {
+    return ehPowerBI(host) || ehTableau(host);
   }
 
   /* Parâmetros que fazem a viz abrir embutida, sem a página do Tableau. */
@@ -88,8 +96,12 @@
     var u;
     try { u = new URL(texto); } catch (e) { return ""; }
     if (u.protocol !== "https:" || !hostPermitido(u.hostname)) {
-      console.warn("[Observatório SUAS] Link recusado (só são aceitos endereços https do Tableau):", texto);
+      console.warn("[Observatório SUAS] Link recusado (só são aceitos endereços https do Power BI ou Tableau):", texto);
       return "";
+    }
+
+    if (ehPowerBI(u.hostname)) {
+      return u.href;
     }
 
     // Link de perfil do Tableau Public → endereço de visualização
@@ -117,6 +129,7 @@
     if (!url) return "";
     try {
       var u = new URL(url);
+      if (ehPowerBI(u.hostname)) return u.href;
       var restante = u.search.replace(/^\?/, "").split("&").filter(function (par) {
         return par && !PARAMS_EMBED.hasOwnProperty(decodeURIComponent(par.split("=")[0]));
       });
@@ -195,7 +208,7 @@
     animarNumero($("#total-paineis"), total);
 
     var nota = $("#nota-paineis");
-    if (nota) nota.textContent = publicados ? publicados + " já publicados" : "previstos no Tableau";
+    if (nota) nota.textContent = publicados ? publicados + " já publicados" : "previstos no Power BI";
 
     var ano = $("#ano-atual");
     if (ano) ano.textContent = new Date().getFullYear();
@@ -274,7 +287,8 @@
           '<div class="cartao__cabecalho">' +
             '<h3 class="cartao__titulo">' + escapaHTML(t.titulo) + "</h3>" +
             '<p class="cartao__meta"><b>' + t.paineis.length + "</b> " +
-              (t.paineis.length === 1 ? "painel" : "painéis") + " · " + escapaHTML(t.eixo) + "</p>" +
+              (t.paineis.length === 1 ? "painel" : "painéis") +
+              (t.eixo && normaliza(t.eixo) !== normaliza(t.titulo) ? " · " + escapaHTML(t.eixo) : "") + "</p>" +
           "</div>" +
           '<span class="cartao__numero">' + String(i + 1).padStart(2, "0") + "</span>" +
         "</div>" +
@@ -291,7 +305,8 @@
       '<span class="mega__icone">' + icone(t.icone) + "</span>" +
       '<span class="mega__texto">' +
         '<span class="mega__titulo">' + escapaHTML(t.titulo) + "</span>" +
-        '<span class="mega__meta">' + plural(t.paineis.length, "painel", "painéis") + " · " + escapaHTML(t.eixo) + "</span>" +
+        '<span class="mega__meta">' + plural(t.paineis.length, "painel", "painéis") +
+          (t.eixo && normaliza(t.eixo) !== normaliza(t.titulo) ? " · " + escapaHTML(t.eixo) : "") + "</span>" +
       "</span></a></li>";
   }
 

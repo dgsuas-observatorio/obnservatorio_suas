@@ -6,8 +6,8 @@
   <title>Observatório SUAS — Sistema Único de Assistência Social | Porto Velho</title>
   <meta name="description" content="Painéis públicos e interativos do Sistema Único de Assistência Social de Porto Velho. Dados coletados e tratados pela DGSUAS; estruturação, painéis e manutenção pelo DPEI — Departamento de Pesquisa, Estatística e Indicadores da SEMIAS.">
 
-  <!-- Segurança: só executa scripts/estilos do próprio site e só incorpora iframes do Tableau -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src https://public.tableau.com https://*.tableau.com; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <!-- Segurança: só executa scripts/estilos do próprio site e só incorpora iframes do Power BI / Tableau -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src https://app.powerbi.com https://*.powerbi.com https://public.tableau.com https://*.tableau.com; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- Endereço público (ajuste se o domínio mudar) -->
@@ -36,8 +36,8 @@
 
   <!-- Desempenho -->
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preconnect" href="https://public.tableau.com">
-  <link rel="dns-prefetch" href="https://public.tableau.com">
+  <link rel="preconnect" href="https://app.powerbi.com">
+  <link rel="dns-prefetch" href="https://app.powerbi.com">
 
   <link rel="stylesheet" href="assets/css/styles.css">
 
@@ -190,7 +190,7 @@
             <div class="abertura__topo">
               <span class="selo"><span class="selo__ponto"></span> <span id="selo-atualizacao">Publicação contínua</span></span>
               <span class="selo"><span class="selo__ponto selo__ponto--azul"></span> DGSUAS + DPEI</span>
-              <span class="selo"><span class="selo__ponto selo__ponto--amarelo"></span> Painéis em Tableau</span>
+              <span class="selo"><span class="selo__ponto selo__ponto--amarelo"></span> Painéis em Power BI</span>
             </div>
 
             <h1 class="abertura__titulo" id="titulo-inicio" tabindex="-1" data-foco>
@@ -297,7 +297,7 @@
                 <span class="etapa__orgao">DPEI</span>
               </div>
               <h3 class="etapa__titulo">Painéis e publicação</h3>
-              <p class="etapa__texto">Criação e publicação dos dashboards em Tableau, além da manutenção deste site.</p>
+              <p class="etapa__texto">Criação e publicação dos dashboards em Power BI, além da manutenção deste site.</p>
             </li>
           </ol>
 
@@ -312,15 +312,15 @@
 
         <div class="secao-topo" id="temas" tabindex="-1">
           <div class="secao-topo__texto">
-            <span class="rotulo">Navegue por eixo</span>
+            <span class="rotulo">Navegue por tema</span>
             <h2 class="secao-titulo">Temas e painéis</h2>
             <p class="secao-descricao">Cada tema reúne os painéis publicados pela SEMIAS. Clique para abrir dentro do Observatório — ou pressione <kbd class="tecla">Ctrl K</kbd> e digite o nome.</p>
           </div>
-          <div class="filtros" id="filtros" role="group" aria-label="Filtrar temas por eixo"></div>
+          <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tema"></div>
         </div>
 
         <ul class="grade anima-entrada" id="grade-temas" role="list"></ul>
-        <p class="grade__vazio vidro vidro--leve" id="grade-vazia" hidden>Nenhum tema neste eixo.</p>
+        <p class="grade__vazio vidro vidro--leve" id="grade-vazia" hidden>Nenhum tema selecionado.</p>
 
         <footer class="rodape vidro vidro--xg">
           <p class="rodape__texto" id="rodape-texto">
@@ -328,7 +328,7 @@
             Prefeitura de Porto Velho.<br>
             Coleta, mineração e tratamento dos dados: <strong>DGSUAS</strong>.
             Armazenamento, pipeline, painéis e manutenção do site: <strong>DPEI</strong>.<br>
-            <span id="rodape-rodape">© <span id="ano-atual">2026</span> Prefeitura de Porto Velho · Painéis publicados em Tableau.</span>
+            <span id="rodape-rodape">© <span id="ano-atual">2026</span> Prefeitura de Porto Velho · Painéis publicados em Power BI.</span>
           </p>
           <div class="rodape__marcas">
             <span class="logo logo--semias" role="img" aria-label="SEMIAS"></span>
@@ -350,7 +350,7 @@
               <svg class="icone" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>
               <span class="acao__texto">Copiar link</span>
             </button>
-            <a class="acao" id="acao-nova-aba" href="#" target="_blank" rel="noopener noreferrer" title="Abrir no Tableau em nova aba">
+            <a class="acao" id="acao-nova-aba" href="#" target="_blank" rel="noopener noreferrer" title="Abrir no Power BI em nova aba">
               <svg class="icone" aria-hidden="true" focusable="false"><use href="#i-externo"/></svg>
               <span class="acao__texto">Nova aba</span>
             </a>
@@ -382,9 +382,9 @@
             </div>
 
             <div class="aviso" id="aviso-lentidao" role="status" hidden>
-              <p><strong>O painel está demorando para carregar.</strong><br>A conexão pode estar lenta ou o Tableau indisponível no momento.</p>
+              <p><strong>O painel está demorando para carregar.</strong><br>A conexão pode estar lenta ou o Power BI indisponível no momento.</p>
               <a class="botao botao--principal" id="aviso-nova-aba" href="#" target="_blank" rel="noopener noreferrer">
-                Abrir direto no Tableau
+                Abrir direto no Power BI
                 <svg class="icone" aria-hidden="true" focusable="false"><use href="#i-externo"/></svg>
               </a>
             </div>
@@ -393,7 +393,7 @@
               <div class="pendente__caixa">
                 <span class="pendente__icone"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-alerta"/></svg></span>
                 <h2>Painel ainda não publicado</h2>
-                <p>Este painel já está previsto na estrutura do Observatório, mas o endereço do Tableau ainda não foi informado.</p>
+                <p>Este painel já está previsto na estrutura do Observatório, mas o endereço do Power BI ainda não foi informado.</p>
                 <p>Para publicá-lo, adicione o link em <code>assets/js/catalogo.js</code>.</p>
               </div>
             </div>

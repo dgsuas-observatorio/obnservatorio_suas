@@ -1,7 +1,7 @@
 {
   "name": "Observatório SUAS — Porto Velho",
   "short_name": "Observatório SUAS",
-  "description": "Painéis públicos e interativos do Sistema Único de Assistência Social de Porto Velho, publicados em Tableau. DGSUAS e DPEI/SEMIAS.",
+  "description": "Painéis públicos e interativos do Sistema Único de Assistência Social de Porto Velho, publicados em Power BI. DGSUAS e DPEI/SEMIAS.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",
