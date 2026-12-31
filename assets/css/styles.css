@@ -884,10 +884,11 @@ mark { padding: 0 2px; border-radius: 4px; background: var(--amarelo-100); color
 
 /* --- Título de seção --- */
 .secao-topo {
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 14px; margin: 0 0 18px; scroll-margin-top: 16px;
 }
 .secao-topo__texto { min-width: 0; }
+.secao-topo .secao-titulo { margin: 0; }
 .secao-titulo { margin: 7px 0 0; font-size: clamp(20px, 1.9vw, 25px); font-weight: 750; letter-spacing: -0.03em; }
 .secao-descricao { margin: 7px 0 0; color: var(--tinta-3); font-size: 13.5px; max-width: 62ch; }
 

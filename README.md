@@ -2,11 +2,11 @@
 
 Site estático (HTML, CSS e JavaScript puro, **sem dependências, sem build**) que reúne
 os painéis públicos do Sistema Único de Assistência Social de Porto Velho, publicados
-em **Tableau**.
+em **Power BI**.
 
-- **Coleta, mineração e tratamento dos dados:** DGSUAS — Diretoria de Gestão do SUAS.
-- **Armazenamento e estruturação, pipeline de dados, criação e publicação dos dashboards
-  e manutenção deste site:** DPEI — Departamento de Pesquisa, Estatística e Indicadores.
+- **Coleta e mineração dos dados:** DGSUAS — Diretoria de Gestão do SUAS.
+- **Tratamento, armazenamento, pipeline de dados e construção dos dashboards e deste site:**
+  DPEI — Departamento de Pesquisa, Estatística e Indicadores.
 
 Ambos na SEMIAS — Secretaria Municipal de Inclusão e Assistência Social.
 
